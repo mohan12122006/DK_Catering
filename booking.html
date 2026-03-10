@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Now</title>
+  <title>DK EVENTS</title>
+  <link rel="icon" href="DK-img/Blue Metallic _DK_ Icon 1.png" type="image/x-icon">
+  <link rel="stylesheet" href="style/booking.css">
+  <!-- <google-font> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Cherry+Bomb+One&family=Lugrasimo&family=Markazi+Text:wght@400..700&family=Yesteryear&display=swap"
+    rel="stylesheet">
+  <!-- <icon> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+</head>
+
+<body>
+  <div class="navebar">
+    <nav>
+      <input type="checkbox" id="check">
+      <label for="check" class="checkbut"> <i class=" fa fa-bars"></i></label>
+      <label class="brand">DREAM KRAFT</label>
+      <ul>
+        <li> <a href="intex.html" class="active">HOME</a></li>
+        <li><a href="event.html">EVENTS</a></li>
+        <li> <a href="about.html">ABOUT</a></li>
+        <li><a href="contact.html">CONTACT </a></li>
+
+      </ul>
+    </nav>
+  </div>
+  <div class="background">
+    <img src="DK-img/booking_bg.jpg" alt="booking_bg" class="bg2">
+  </div>
+  <div class="hero-text">
+    <h1>BOOK NOW </h1>
+    <h3>Dream Kraft Catering Service</h3>
+  </div>
+  <section class="booking-section">
+    <h2>Book Your Event</h2>
+
+    <form id="bookingForm" class="booking-form" onsubmit="sendBooking(); return false;">
+
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="email" id="email" placeholder="Email Address">
+      <select id="event">
+        <option value="">Select Event Type</option>
+        <option>Wedding</option>
+        <option>Birthday</option>
+        <option>Engagement</option>
+        <option>Housewarming</option>
+        <option>Other</option>
+      </select>
+      <input type="date" id="date" required>
+      <input type="number" id="guests" placeholder="Number of Guests" required>
+      <textarea id="message" placeholder="Additional Details"></textarea>
+
+      <button type="submit">Confirm Booking</button>
+
+    </form>
+  </section>
+
+  <script>
+function sendBooking() {
+
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let event = document.getElementById("event").value;
+  let date = document.getElementById("date").value;
+  let guests = document.getElementById("guests").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  /* Check required fields */
+  if (name === "" || phone === "" || event === "" || date === "" || guests === "") {
+    alert("⚠️ Please fill all required fields before confirming the booking.");
+    return;
+  }
+
+  /* Confirm popup */
+  let confirmBooking = confirm("Are you sure you want to confirm this booking?");
+
+  if (!confirmBooking) {
+    return;
+  }
+
+  let yourNumber = "919843891879";
+
+  let whatsappMessage =
+    "New Booking Request:%0A%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Email: " + email + "%0A" +
+    "Event: " + event + "%0A" +
+    "Date: " + date + "%0A" +
+    "Guests: " + guests + "%0A" +
+    "Message: " + message;
+
+  window.open("https://wa.me/" + yourNumber + "?text=" + whatsappMessage, "_blank");
+
+  /* Clear form after submit */
+  document.getElementById("bookingForm").reset();
+
+}
+</script>
+  <!-- gallery -->
+  <section class="stats-section">
+    <h1>OUR STATS</h1>
+    <div class="card" style="background-image: url('DK-img/unnamed (1).jpg');">
+      <div class="overlay">
+        <h2>5+</h2>
+        <p>Years Of Excellence</p>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('DK-img/000.png');">
+      <div class="overlay">
+        <h2>50+</h2>
+        <p>Menu Options</p>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('DK-img/01.jpg');">
+      <div class="overlay">
+        <h2>40+</h2>
+        <p>Staff</p>
+      </div>
+    </div>
+
+    <div class="card" style="background-image: url('DK-img/unnamed.jpg');">
+      <div class="overlay">
+        <h2>125k</h2>
+        <p>Happy Foodies</p>
+      </div>
+    </div>
+
+  </section>
+  <!-- eventbar -->
+  <div class="event-bar">
+    <div class="event-track">
+      <ul>
+        <li><a href="#">Housewarming</a></li>
+        <li><a href="#">Wedding</a></li>
+        <li><a href="#">Engagement</a></li>
+        <li><a href="#">Reception</a></li>
+        <li><a href="#">Anniversary Celebration</a></li>
+        <li><a href="#">Seemantham</a></li>
+        <li><a href="#">Naming Ceremony</a></li>
+        <li><a href="#">Birthday Party</a></li>
+
+
+        <li><a href="#">Housewarming</a></li>
+        <li><a href="#">Wedding</a></li>
+        <li><a href="#">Engagement</a></li>
+        <li><a href="#">Reception</a></li>
+        <li><a href="#">Anniversary Celebration</a></li>
+        <li><a href="#">Seemantham</a></li>
+        <li><a href="#">Naming Ceremony</a></li>
+        <li><a href="#">Birthday Party</a></li>
+
+        <li><a href="#">Housewarming</a></li>
+        <li><a href="#">Wedding</a></li>
+        <li><a href="#">Engagement</a></li>
+        <li><a href="#">Reception</a></li>
+        <li><a href="#">Anniversary Celebration</a></li>
+        <li><a href="#">Seemantham</a></li>
+        <li><a href="#">Naming Ceremony</a></li>
+        <li><a href="#">Birthday Party</a></li>
+
+        <li><a href="#">Housewarming</a></li>
+        <li><a href="#">Wedding</a></li>
+        <li><a href="#">Engagement</a></li>
+        <li><a href="#">Reception</a></li>
+        <li><a href="#">Anniversary Celebration</a></li>
+        <li><a href="#">Seemantham</a></li>
+        <li><a href="#">Naming Ceremony</a></li>
+        <li><a href="#">Birthday Party</a></li>
+      </ul>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- <footer> -->
+  <div class="footer">
+    <div class="footer-container">
+
+      <!-- Brand -->
+      <div class="footer-box brand">
+        <img src="DK-img/ChatGPT Image Feb 26, 2026, 11_40_39 PM.png" alt="brand">
+        <p>
+          Let DK Catering transform your special occasion into a masterpiece
+          with our professional touch.
+        </p>
+
+        <div class="social-icons">
+          <a href="https://www.facebook.com/dk.catering.1"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/dk_catering_1?igsh=MXZ0aTRyMjlrb2g0aQ=="><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@dk_catering?si=_-IcuJDlazYkC33B"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/919843891879"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-box">
+        <h3>CATERING SERVICES</h3>
+        <ul>
+          <li><a href="#">Housewarming</a></li>
+          <li><a href="#">Wedding</a></li>
+          <li><a href="#">Engagement</a></li>
+          <li><a href="#">Reception</a></li>
+          <li><a href="#">Anniversary Celebration</a></li>
+          <li><a href="#">Seemantham</a></li>
+          <li><a href="#">Naming Ceremony</a></li>
+          <li><a href="#">Birthday Party</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-box">
+        <h3>CONTACT NOW</h3>
+        <ul>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> NO 1/208, Gandhi Nagar, Tiruttani - 61209</a></li>
+          <li><a href="tel:+919843891879"><i class="fas fa-phone"></i> +91 9843891879</a></li>
+          <li><a href="mailto:dreamkraftcatering1@gmail.com"><i class="fas fa-envelope"></i>
+              dreamkraftcatering1@gmail.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Dream Kraft Catering Services. All rights reserved.
+    </div>
+  </div>
+  
+
+</body>
+
+</html>
+

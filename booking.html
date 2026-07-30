@@ -62,11 +62,9 @@
       <textarea id="message" placeholder="Additional Details"></textarea>
 
       <button type="submit">Confirm Booking</button>
-
     </form>
   </section>
-
-  <script>
+ <script>
 function sendBooking() {
 
   let name = document.getElementById("name").value.trim();
@@ -77,21 +75,17 @@ function sendBooking() {
   let guests = document.getElementById("guests").value.trim();
   let message = document.getElementById("message").value.trim();
 
-  /* Check required fields */
   if (name === "" || phone === "" || event === "" || date === "" || guests === "") {
     alert("⚠️ Please fill all required fields before confirming the booking.");
     return;
   }
 
-  /* Confirm popup */
   let confirmBooking = confirm("Are you sure you want to confirm this booking?");
-
   if (!confirmBooking) {
     return;
   }
 
   let yourNumber = "919843891879";
-
   let whatsappMessage =
     "New Booking Request:%0A%0A" +
     "Name: " + name + "%0A" +
@@ -102,43 +96,54 @@ function sendBooking() {
     "Guests: " + guests + "%0A" +
     "Message: " + message;
 
+  /* Open WhatsApp FIRST, immediately after the confirm click */
   window.open("https://wa.me/" + yourNumber + "?text=" + whatsappMessage, "_blank");
 
-  /* Clear form after submit */
-  document.getElementById("bookingForm").reset();
+  /* Then save to Google Sheet in the background */
+  const sheetURL = "https://script.google.com/macros/s/AKfycbzK3eRECw-UPbq-19olvNz8zcCi3vYtC6gg4jYnVY9P9e_sIeUyE4wb2b8xbQMnBhjP/exec";
 
+  fetch(sheetURL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ name, phone, email, event, date, guests, message })
+  }).catch(function (err) {
+    console.error("Failed to save to sheet:", err);
+  });
+
+  document.getElementById("bookingForm").reset();
 }
 </script>
   <!-- gallery -->
-  <section class="stats-section">
-    <h1>OUR STATS</h1>
+<section class="stats-section">
+  <h1>OUR STATS</h1>
+  <div class="stats-track">
     <div class="card" style="background-image: url('DK-img/unnamed (1).jpg');">
       <div class="overlay">
         <h2>5+</h2>
         <p>Years Of Excellence</p>
       </div>
     </div>
-
     <div class="card" style="background-image: url('DK-img/000.png');">
       <div class="overlay">
         <h2>50+</h2>
         <p>Menu Options</p>
       </div>
     </div>
-
     <div class="card" style="background-image: url('DK-img/01.jpg');">
       <div class="overlay">
         <h2>40+</h2>
         <p>Staff</p>
       </div>
     </div>
-
     <div class="card" style="background-image: url('DK-img/unnamed.jpg');">
       <div class="overlay">
         <h2>125k</h2>
         <p>Happy Foodies</p>
       </div>
     </div>
+  </div>
+</section>
 
   </section>
   <!-- eventbar -->
@@ -213,16 +218,16 @@ function sendBooking() {
       <!-- Services -->
       <div class="footer-box">
         <h3>CATERING SERVICES</h3>
-        <ul>
-          <li><a href="#">Housewarming</a></li>
-          <li><a href="#">Wedding</a></li>
-          <li><a href="#">Engagement</a></li>
-          <li><a href="#">Reception</a></li>
-          <li><a href="#">Anniversary Celebration</a></li>
-          <li><a href="#">Seemantham</a></li>
-          <li><a href="#">Naming Ceremony</a></li>
-          <li><a href="#">Birthday Party</a></li>
-        </ul>
+         <ul>
+                    <li><a href="menu1.html">Housewarming</a></li>
+                    <li><a href="menu.html">Wedding</a></li>
+                    <li><a href="menu2.html">Engagement</a></li>
+                    <li><a href="menu3.html">Reception</a></li>
+                    <li><a href="menu4.html">Anniversary Celebration</a></li>
+                    <li><a href="menu5.html">Seemantham</a></li>
+                    <li><a href="menu6.html">Naming Ceremony</a></li>
+                    <li><a href="menu7.html">Birthday Party</a></li>
+                </ul>
       </div>
 
       <!-- Contact -->

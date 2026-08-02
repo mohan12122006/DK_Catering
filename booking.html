@@ -47,7 +47,7 @@
     <form id="bookingForm" class="booking-form" onsubmit="sendBooking(); return false;">
 
       <input type="text" id="name" placeholder="Your Name" required>
-      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="tel" id="phone" placeholder="Phone Number" pattern="[0-9]{10}" required>
       <input type="email" id="email" placeholder="Email Address">
       <select id="event">
         <option value="">Select Event Type</option>
